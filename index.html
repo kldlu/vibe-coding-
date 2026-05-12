@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light" />
+  <title>Vibe Coding 是什么？</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #e4eaf3;
+      --bg-deep: #d8e0ed;
+      --surface: #ffffff;
+      --surface-muted: #f6f8fc;
+      --border: rgba(15, 23, 42, 0.06);
+      --border-strong: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --muted: #64748b;
+      --accent: #2563eb;
+      --accent-hover: #1d4ed8;
+      --accent-soft: rgba(37, 99, 235, 0.1);
+      --accent-ring: rgba(37, 99, 235, 0.35);
+      --coral: #ea580c;
+      --coral-soft: rgba(234, 88, 12, 0.12);
+      --radius: 24px;
+      --radius-sm: 16px;
+      --max: 920px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 10px 28px -8px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 12px 40px -12px rgba(15, 23, 42, 0.12), 0 4px 16px rgba(15, 23, 42, 0.06);
+      --nav-h: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @keyframes ambient-drift {
+      0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+      33% { transform: translate(3%, 2%) scale(1.04); opacity: 0.85; }
+      66% { transform: translate(-2%, 3%) scale(0.98); opacity: 0.65; }
+    }
+
+    @keyframes pulse-ring {
+      0%, 100% { box-shadow: 0 0 0 0 var(--accent-ring); }
+      50% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    @keyframes reveal-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes arrow-nudge {
+      0%, 100% { transform: translateX(0); opacity: 0.55; }
+      50% { transform: translateX(3px); opacity: 1; }
+    }
+
+    @keyframes bar-pop {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.06); }
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Noto Sans SC", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 100% 80% at 0% 0%, rgba(147, 197, 253, 0.45), transparent 50%),
+        radial-gradient(ellipse 80% 60% at 100% 0%, rgba(196, 181, 253, 0.35), transparent 45%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(253, 186, 116, 0.2), transparent 50%),
+        linear-gradient(180deg, var(--bg) 0%, var(--bg-deep) 100%);
+      position: relative;
+      overflow-x: hidden;
+      padding-top: calc(var(--nav-h) + 1.25rem);
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(100px);
+      z-index: 0;
+      pointer-events: none;
+      animation: ambient-drift 22s ease-in-out infinite;
+    }
+
+    body::before {
+      width: min(50vw, 380px);
+      height: min(50vw, 380px);
+      top: 5%;
+      right: -8%;
+      background: rgba(147, 197, 253, 0.35);
+    }
+
+    body::after {
+      width: min(42vw, 320px);
+      height: min(42vw, 320px);
+      bottom: 10%;
+      left: -6%;
+      background: rgba(253, 186, 116, 0.22);
+      animation-delay: -8s;
+    }
+
+    .top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 4vw, 2rem);
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--coral));
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    @media (min-width: 720px) {
+      .nav-links {
+        display: flex;
+      }
+    }
+
+    .nav-links a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-search {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 1rem;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 1.25rem 3.5rem;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.6s var(--ease-out), transform 0.6s var(--ease-out);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+    }
+
+    header.hero {
+      margin-bottom: 2rem;
+      display: grid;
+      gap: 1.25rem;
+      align-items: stretch;
+    }
+
+    @media (min-width: 800px) {
+      header.hero {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 1.35rem;
+      }
+    }
+
+    .hero-mesh {
+      border-radius: var(--radius);
+      padding: clamp(1.5rem, 4vw, 2.25rem);
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-lg);
+      background:
+        radial-gradient(120% 100% at 90% 10%, rgba(255, 255, 255, 0.9) 0%, transparent 55%),
+        radial-gradient(100% 80% at 0% 100%, rgba(219, 234, 254, 0.9) 0%, transparent 50%),
+        radial-gradient(80% 60% at 100% 80%, rgba(254, 215, 170, 0.45) 0%, transparent 45%),
+        linear-gradient(145deg, #f0f6ff 0%, #faf5ff 45%, #fff7ed 100%);
+    }
+
+    .hero-text .badge {
+      animation: reveal-up 0.65s var(--ease-out) both;
+    }
+
+    .hero-text h1 {
+      animation: reveal-up 0.65s var(--ease-out) 0.05s both;
+    }
+
+    .hero-text .lead {
+      animation: reveal-up 0.65s var(--ease-out) 0.1s both;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--surface);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0 0 1.25rem;
+      max-width: 36em;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pill.accent {
+      background: var(--accent-soft);
+      border-color: rgba(37, 99, 235, 0.2);
+      color: var(--accent);
+    }
+
+    .pill.coral {
+      background: var(--coral-soft);
+      border-color: rgba(234, 88, 12, 0.2);
+      color: var(--coral);
+    }
+
+    .mini-chart-wrap {
+      background: var(--surface);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      padding: 1rem 1.1rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mini-chart-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      gap: 1rem;
+    }
+
+    .mini-chart-head strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .mini-chart-head span {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .pill-ghost {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.55rem;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .spark-chart {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.35rem;
+      height: 88px;
+      padding: 0 0.25rem;
+    }
+
+    .spark-col {
+      flex: 1;
+      max-width: 14px;
+      border-radius: 99px;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      --bar-h: 40%;
+      animation: bar-pop 3.2s ease-in-out infinite;
+    }
+
+    .spark-col:nth-child(1) { animation-delay: 0s; --bar-h: 32%; }
+    .spark-col:nth-child(2) { animation-delay: 0.15s; --bar-h: 55%; }
+    .spark-col:nth-child(3) { animation-delay: 0.3s; --bar-h: 42%; }
+    .spark-col:nth-child(4) { animation-delay: 0.45s; --bar-h: 78%; }
+    .spark-col:nth-child(5) { animation-delay: 0.6s; --bar-h: 48%; }
+    .spark-col:nth-child(6) { animation-delay: 0.75s; --bar-h: 65%; }
+    .spark-col:nth-child(7) { animation-delay: 0.9s; --bar-h: 38%; }
+    .spark-col:nth-child(8) { animation-delay: 1.05s; --bar-h: 88%; }
+
+    .spark-col .bar {
+      position: relative;
+      height: var(--bar-h);
+      border-radius: 99px;
+      background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
+      width: 100%;
+      min-height: 18%;
+      transition: background 0.3s ease;
+    }
+
+    .spark-col.is-active .bar {
+      background: linear-gradient(180deg, #60a5fa 0%, var(--accent) 100%);
+    }
+
+    .spark-col .bar::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translate(-50%, -50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #cbd5e1;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12);
+    }
+
+    .spark-col.is-active .bar::after {
+      background: var(--accent);
+      width: 9px;
+      height: 9px;
+    }
+
+    .spark-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.65rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .spark-tooltip {
+      font-weight: 600;
+      color: var(--text);
+      background: var(--text);
+      color: #fff;
+      padding: 0.2rem 0.5rem;
+      border-radius: 8px;
+      font-size: 0.72rem;
+    }
+
+    .hero-art {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .hero-art-frame {
+      flex: 1 1 auto;
+      min-height: 200px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1rem 0.5rem;
+      background: linear-gradient(180deg, #f8fafc 0%, #fff 55%);
+    }
+
+    .hero-art-frame svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      min-height: 160px;
+    }
+
+    .hero-art-foot {
+      flex: 0 0 auto;
+      padding: 0.85rem 1.15rem 1.15rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .hero-art-foot .hero-art-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 0.45rem;
+    }
+
+    .hero-art-foot .hero-art-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+      margin: 0 0 0.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .hero-steps li {
+      display: grid;
+      grid-template-columns: 1.5rem 1fr;
+      gap: 0.5rem;
+      align-items: start;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .hero-steps .step-idx {
+      width: 1.5rem;
+      height: 1.5rem;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 0.72rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-steps li:nth-child(2) .step-idx {
+      background: var(--coral-soft);
+      color: var(--coral);
+    }
+
+    .hero-steps li:nth-child(3) .step-idx {
+      background: var(--surface-muted);
+      color: var(--muted);
+    }
+
+    section {
+      margin-top: 2rem;
+    }
+
+    section > h2:first-child {
+      margin-bottom: 0.85rem;
+    }
+
+    .section-card {
+      padding: 1.35rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    h2 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      letter-spacing: -0.02em;
+    }
+
+    h2::before {
+      content: "";
+      width: 4px;
+      height: 1.05em;
+      background: linear-gradient(180deg, var(--accent), var(--coral));
+      border-radius: 99px;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    .flow-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.15rem 1.5rem;
+      margin-top: 0.5rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .flow-panel > p {
+      font-size: 0.9rem;
+      text-align: center;
+      margin-bottom: 1.1rem;
+      color: var(--text-secondary);
+    }
+
+    .flow-loop {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem 0.45rem;
+    }
+
+    .flow-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      min-width: 4.25rem;
+    }
+
+    .flow-node .dot {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, #fff 0%, var(--surface-muted) 100%);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .flow-node .dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      opacity: 0;
+      animation: pulse-ring 2.4s ease-out infinite;
+    }
+
+    .flow-node:nth-child(1) .dot::after { animation-delay: 0s; }
+    .flow-node:nth-child(3) .dot::after { animation-delay: 0.4s; }
+    .flow-node:nth-child(5) .dot::after { animation-delay: 0.8s; }
+    .flow-node:nth-child(7) .dot::after { animation-delay: 1.2s; }
+    .flow-node:nth-child(9) .dot::after { animation-delay: 1.6s; }
+
+    .flow-node span.label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+
+    .flow-arrow {
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0 0.1rem;
+      animation: arrow-nudge 1.4s ease-in-out infinite;
+    }
+
+    .flow-loop > .flow-arrow:nth-child(2) { animation-delay: 0.1s; }
+    .flow-loop > .flow-arrow:nth-child(4) { animation-delay: 0.2s; }
+    .flow-loop > .flow-arrow:nth-child(6) { animation-delay: 0.3s; }
+    .flow-loop > .flow-arrow:nth-child(8) { animation-delay: 0.4s; }
+
+    @media (max-width: 520px) {
+      .flow-loop {
+        flex-direction: column;
+      }
+      .flow-arrow {
+        transform: rotate(90deg);
+        padding: 0.2rem 0;
+        animation: none;
+      }
+    }
+
+    .code-snippet {
+      margin-top: 1rem;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .code-snippet .bar {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.5rem 0.7rem;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .code-snippet .bar i {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #cbd5e1;
+    }
+
+    .code-snippet .bar i:nth-child(1) { background: #fb7185; }
+    .code-snippet .bar i:nth-child(2) { background: #fbbf24; }
+    .code-snippet .bar i:nth-child(3) { background: #4ade80; }
+
+    .code-snippet pre {
+      margin: 0;
+      padding: 0.8rem 0.9rem;
+      background: #f8fafc;
+      color: #334155;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    .code-snippet .hl {
+      background: linear-gradient(
+        90deg,
+        rgba(37, 99, 235, 0) 0%,
+        rgba(37, 99, 235, 0.15) 42%,
+        rgba(234, 88, 12, 0.12) 58%,
+        rgba(234, 88, 12, 0) 100%
+      );
+      background-size: 200% 100%;
+      animation: shimmer 3.5s ease-in-out infinite;
+      border-radius: 6px;
+      padding: 0 0.15em;
+    }
+
+    .card-grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .card-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.4rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(37, 99, 235, 0.12);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin: 0 0 0.45rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .compare {
+      display: grid;
+      gap: 1rem;
+    }
+
+    @media (min-width: 560px) {
+      .compare {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .compare-block {
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.3s var(--ease-out), box-shadow 0.3s ease;
+    }
+
+    .compare-block:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .compare-block.trad {
+      background: var(--surface-muted);
+    }
+
+    .compare-block.vibe {
+      background: linear-gradient(180deg, #fff 0%, #eff6ff 100%);
+      border-color: rgba(37, 99, 235, 0.15);
+    }
+
+    .compare-block h3 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin: 0 0 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .compare-block.vibe h3 {
+      color: var(--accent);
+    }
+
+    .compare-block ul {
+      color: var(--text-secondary);
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+
+    li {
+      margin-bottom: 0.35rem;
+    }
+
+    li:last-child {
+      margin-bottom: 0;
+    }
+
+    .mono {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 0.86em;
+      background: var(--surface-muted);
+      padding: 0.1em 0.4em;
+      border-radius: 8px;
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    .tips {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .tips:hover {
+      border-color: rgba(37, 99, 235, 0.12);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .tips ol {
+      margin: 0;
+      padding-left: 1.2rem;
+      color: var(--text-secondary);
+    }
+
+    .tips li {
+      margin-bottom: 0.6rem;
+    }
+
+    .tips li::marker {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.25rem 1.35rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    .text-strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      body::before,
+      body::after,
+      .flow-node .dot::after,
+      .flow-arrow,
+      .code-snippet .hl,
+      .spark-col {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .card:hover,
+      .compare-block:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="top-nav" aria-label="主导航">
+    <div class="nav-brand">
+      <span class="logo-dot" aria-hidden="true"></span>
+      Vibe Lab
+    </div>
+    <div class="nav-links">
+      <a href="#intro">介绍</a>
+      <a href="#loop">循环</a>
+      <a href="#cards">要点</a>
+      <a href="#compare">对比</a>
+      <a href="#tips">实践</a>
+    </div>
+    <div class="nav-search" role="presentation">
+      <span aria-hidden="true">⌕</span>
+      <span>内部分享</span>
+    </div>
+  </nav>
+
+  <div class="wrap">
+    <header class="hero">
+      <div class="hero-mesh">
+        <div class="hero-text">
+          <span class="badge">给团队的小抄</span>
+          <h1>什么是 Vibe Coding？</h1>
+          <p class="lead">
+            一种和 AI 结对、用自然语言驱动、靠迭代「感觉对了」来推进的开发方式——不是替代思考，而是把节奏交给对话与快速验证。
+          </p>
+          <div class="pill-row">
+            <span class="pill accent">AI 结对</span>
+            <span class="pill">自然语言</span>
+            <span class="pill coral">快速迭代</span>
+            <span class="pill">可运行优先</span>
+          </div>
+          <div class="mini-chart-wrap">
+            <div class="mini-chart-head">
+              <div>
+                <strong>迭代节奏示意</strong>
+                <span>竖条越高 = 本轮「可运行」程度</span>
+              </div>
+              <span class="pill-ghost">本周</span>
+            </div>
+            <div class="spark-chart" aria-hidden="true">
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col is-active"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+              <div class="spark-col"><div class="bar"></div></div>
+            </div>
+            <div class="spark-foot">
+              <span>多轮对话后趋于稳定</span>
+              <span class="spark-tooltip" title="示意数值">峰值轮次</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="hero-art" aria-labelledby="hero-art-title">
+        <div class="hero-art-frame" aria-hidden="true">
+          <svg viewBox="0 0 340 260" width="100%" height="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hx" x1="0" y1="0" x2="340" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#2563eb" />
+                <stop offset="1" stop-color="#ea580c" />
+              </linearGradient>
+              <filter id="sf" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="2" stdDeviation="4" flood-opacity="0.08" />
+              </filter>
+            </defs>
+            <rect x="8" y="8" width="324" height="244" rx="18" fill="#f1f5f9" stroke="rgba(15,23,42,0.06)" />
+            <!-- 你：意图 -->
+            <g filter="url(#sf)">
+              <rect x="22" y="28" width="128" height="132" rx="14" fill="#fff" stroke="rgba(15,23,42,0.08)" />
+              <text x="36" y="52" fill="#64748b" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">// 你说</text>
+              <circle cx="54" cy="78" r="14" fill="#e0e7ff" stroke="#c7d2fe" />
+              <path d="M42 96c0-8 6-14 14-14s14 6 14 14v6H42z" fill="#c7d2fe" />
+              <rect x="78" y="70" width="58" height="6" rx="3" fill="#dbeafe" />
+              <rect x="78" y="82" width="44" height="5" rx="2.5" fill="#f1f5f9" />
+              <rect x="78" y="92" width="52" height="5" rx="2.5" fill="#f1f5f9" />
+              <rect x="34" y="112" width="104" height="34" rx="8" fill="#f8fafc" stroke="rgba(15,23,42,0.06)" />
+              <text x="44" y="132" fill="#475569" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9">目标 + 验收</text>
+              <text x="44" y="144" fill="#94a3b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8">用自然语言</text>
+            </g>
+            <!-- 连线 -->
+            <line x1="150" y1="94" x2="190" y2="94" stroke="url(#hx)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6 5" opacity="0.85" />
+            <polygon points="198,94 188,89 188,99" fill="#2563eb" />
+            <!-- AI：产出 -->
+            <g filter="url(#sf)">
+              <rect x="190" y="28" width="128" height="132" rx="14" fill="#fff" stroke="rgba(37,99,235,0.22)" />
+              <text x="204" y="52" fill="#2563eb" font-family="JetBrains Mono, ui-monospace, monospace" font-size="10">AI 起草</text>
+              <rect x="204" y="64" width="72" height="5" rx="2.5" fill="rgba(37,99,235,0.2)" />
+              <rect x="204" y="74" width="92" height="5" rx="2.5" fill="rgba(234,88,12,0.18)" />
+              <rect x="204" y="84" width="56" height="5" rx="2.5" fill="rgba(37,99,235,0.14)" />
+              <rect x="204" y="94" width="84" height="5" rx="2.5" fill="#f1f5f9" />
+              <rect x="204" y="104" width="48" height="5" rx="2.5" fill="#f1f5f9" />
+              <rect x="204" y="118" width="100" height="32" rx="8" fill="#f8fafc" stroke="rgba(15,23,42,0.08)" />
+              <text x="216" y="136" fill="#475569" font-family="JetBrains Mono, ui-monospace, monospace" font-size="9">run() · diff</text>
+              <text x="216" y="148" fill="#94a3b8" font-family="JetBrains Mono, ui-monospace, monospace" font-size="8">可运行增量</text>
+            </g>
+            <!-- 底部反馈弧 -->
+            <path d="M 52 186 Q 170 248 288 186" fill="none" stroke="#cbd5e1" stroke-width="2" stroke-linecap="round" />
+            <polygon points="286,180 294,186 286,192" fill="#94a3b8" />
+            <circle cx="170" cy="228" r="5" fill="#ea580c" opacity="0.9" />
+            <text x="182" y="232" fill="#64748b" font-family="Noto Sans SC, ui-sans-serif, sans-serif" font-size="10" font-weight="500">验证后，带着结论回到左侧再迭代</text>
+            <text x="132" y="204" fill="#94a3b8" font-family="Noto Sans SC, ui-sans-serif, sans-serif" font-size="9">反馈回路</text>
+          </svg>
+        </div>
+        <div class="hero-art-foot">
+          <p class="hero-art-kicker">How it feels</p>
+          <p class="hero-art-title" id="hero-art-title">结对时，三步就够</p>
+          <ol class="hero-steps">
+            <li><span class="step-idx">1</span><span>用几句话写清<strong style="color:var(--text)">目标与验收</strong>，别一上来就堆细节。</span></li>
+            <li><span class="step-idx">2</span><span>让 AI 出草案，你只做<strong style="color:var(--text)">关键删改与拍板</strong>。</span></li>
+            <li><span class="step-idx">3</span><span><strong style="color:var(--text)">跑通再扩展</strong>；小步提交，方便回滚与评审。</span></li>
+          </ol>
+        </div>
+      </aside>
+    </header>
+
+    <section class="reveal surface-card section-card" id="intro">
+      <h2>一句话理解</h2>
+      <p>
+        <strong class="text-strong">Vibe Coding</strong> 指：你先用口语描述意图（要做什么、给谁用、边界在哪），再和
+        <span class="mono">Copilot / Cursor</span>
+        这类工具来回改代码；少写长篇设计文档，多跑几次、多看效果，直到「对味」为止。名字里的
+        <em>vibe</em> 强调的是<strong class="text-strong">节奏与手感</strong>，而不是随便乱写。
+      </p>
+    </section>
+
+    <section class="reveal" id="loop">
+      <h2>一图看懂：对话循环</h2>
+      <div class="flow-panel">
+        <p>把下面这条环想成你们的日常：每一步都可以很快走完，关键是<strong class="text-strong">转起来</strong>。</p>
+        <div class="flow-loop" role="img" aria-label="流程：想法、对话、代码、运行、反馈，再回到想法">
+          <div class="flow-node">
+            <div class="dot">💡</div>
+            <span class="label">想法</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">
+            <div class="dot">💬</div>
+            <span class="label">对话</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">
+            <div class="dot">⌘</div>
+            <span class="label">代码</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">
+            <div class="dot">▶</div>
+            <span class="label">运行</span>
+          </div>
+          <span class="flow-arrow" aria-hidden="true">→</span>
+          <div class="flow-node">
+            <div class="dot">↩</div>
+            <span class="label">反馈</span>
+          </div>
+        </div>
+        <div class="code-snippet">
+          <div class="bar" aria-hidden="true"><i></i><i></i><i></i><span style="margin-left:0.35rem;color:#94a3b8;font-size:0.7rem;">prompt</span></div>
+          <pre><span style="color:#2563eb">你</span>: 加一个导出 CSV，列要和表格一致。
+<span style="color:#ea580c">AI</span>: 已改 <span class="hl">exportCsv()</span>，并补了空值处理。要我跑一遍测试吗？</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="cards">
+      <h2>它通常长什么样</h2>
+      <div class="card-grid">
+        <div class="card">
+          <h3>意图优先</h3>
+          <p>先说清楚问题与验收标准，再让 AI 补全实现细节；你负责判断对错与取舍。</p>
+        </div>
+        <div class="card">
+          <h3>小步快跑</h3>
+          <p>拆成可运行的小块，频繁保存、频繁试；错了就撤销或让 AI 针对性重写。</p>
+        </div>
+        <div class="card">
+          <h3>人机分工</h3>
+          <p>重复样板、语法检索、测试骨架交给工具；架构、安全、业务规则仍需要人把关。</p>
+        </div>
+        <div class="card">
+          <h3>可读可交接</h3>
+          <p>好的 vibe 不是一团乱麻：提交信息、关键注释和目录结构要让下一位同事能接手。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal" id="compare">
+      <h2>和传统写代码的差别</h2>
+      <div class="compare">
+        <div class="compare-block trad">
+          <h3>更偏传统</h3>
+          <ul>
+            <li>先定完整规格再动工</li>
+            <li>手写占大部分时间</li>
+            <li>文档与实现容易脱节</li>
+          </ul>
+        </div>
+        <div class="compare-block vibe">
+          <h3>更偏 Vibe</h3>
+          <ul>
+            <li>规格在对话里「长出来」</li>
+            <li>AI 起草，人做审查与整合</li>
+            <li>用可运行结果校准理解</li>
+          </ul>
+        </div>
+      </div>
+      <div class="surface-card section-card" style="margin-top: 1rem">
+        <p style="margin: 0; color: var(--text-secondary)">
+          两者可以并存：核心模块仍可严肃设计；外围脚本、内部工具、原型则很适合用 vibe 提速。
+        </p>
+      </div>
+    </section>
+
+    <section class="reveal" id="tips">
+      <h2>想试试时可以怎么做</h2>
+      <div class="tips">
+        <ol>
+          <li>用三句话写清：用户是谁、成功时看到什么、不能碰的红线（性能/隐私/兼容）。</li>
+          <li>让 AI 给出最小可行方案，本地跑通后再加功能，避免一次堆太大。</li>
+          <li>对 AI 的改动做「抽查」：关键路径、错误处理、依赖版本是否可信。</li>
+          <li>养成小提交习惯，方便回滚，也方便同事 code review。</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="reveal surface-card section-card">
+      <h2>常见工具（举例）</h2>
+      <p style="margin-top: 0.5rem">
+        编辑器里的助手（如 Cursor、GitHub Copilot）、对话式 Agent、以及你们团队已有的
+        CI / 代码规范，都可以嵌进这条工作流。选工具不如先统一：<strong class="text-strong">谁对合并进主分支的代码负责</strong>。
+      </p>
+      <div class="pill-row" style="margin-top: 0.75rem; margin-bottom: 0">
+        <span class="pill accent">Cursor</span>
+        <span class="pill">Copilot</span>
+        <span class="pill coral">Agent</span>
+        <span class="pill">CI / Lint</span>
+      </div>
+    </section>
+
+    <section class="reveal surface-card section-card">
+      <h2>需要留意的坑</h2>
+      <ul style="margin-top: 0.65rem; color: var(--text-secondary)">
+        <li>AI 会「自信地错」：幻觉 API、过期依赖、忽略边界条件——必须有人类审查。</li>
+        <li>安全与合规不能 vibe 掉：密钥、个人数据、许可证要按公司规范来。</li>
+        <li>长期项目仍需要测试与文档，否则 vibe 只会变成技术债。</li>
+      </ul>
+    </section>
+
+    <footer class="reveal">
+      本页为内部分享用途，可按你们团队的习惯改写例子与工具名。用浏览器直接打开此 HTML 即可演示。若系统开启了「减少动态效果」，动画会自动减弱或关闭。
+    </footer>
+  </div>
+  <script>
+    (function () {
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce) {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("in-view");
+        });
+        return;
+      }
+      var nodes = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        nodes.forEach(function (el) {
+          el.classList.add("in-view");
+        });
+        return;
+      }
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("in-view");
+              io.unobserve(e.target);
+            }
+          });
+        },
+        { root: null, rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      nodes.forEach(function (el) {
+        io.observe(el);
+      });
+    })();
+  </script>
+</body>
+</html>
